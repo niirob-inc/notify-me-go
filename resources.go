@@ -5,17 +5,21 @@ import (
 	"encoding/json"
 	"iter"
 	"net/http"
+	"strings"
 )
 
 // Messages sends and follows messages (/v1/outbound-messages).
 type Messages struct{ c *Client }
 
 // Send sends one message through the channel order. A send is idempotent
-// through its clientRef: one is generated when ClientRef is empty, and a
-// retry reuses it, so the message is never sent twice.
+// through its ClientRef, which is required: derive it from what the send is
+// about (order-1042-shipped), so a retry from anywhere (this client, a job
+// runner, a restarted process) reuses it and the message is never sent
+// twice. A send without one is refused with *ConfigurationError before any
+// request.
 func (m *Messages) Send(ctx context.Context, in SendOutboundBody, opts ...CallOption) (*SendOutboundResponseBody, error) {
-	if in.ClientRef == "" {
-		in.ClientRef = NewClientRef()
+	if strings.TrimSpace(in.ClientRef) == "" {
+		return nil, &ConfigurationError{Msg: "ClientRef is required: give each send your own id, derived from what it is about (for example order-1042-shipped), so a retry never sends it twice"}
 	}
 	var out SendOutboundResponseBody
 	return &out, m.c.do(ctx, http.MethodPost, "/v1/outbound-messages", nil, in, &out, true, opts)

@@ -237,22 +237,49 @@ func (e AutoTopUpChargeViewState) Valid() bool {
 
 // Defines values for BatchItemResultViewStatus.
 const (
-	Accepted     BatchItemResultViewStatus = "accepted"
-	Conflict     BatchItemResultViewStatus = "conflict"
-	Deduplicated BatchItemResultViewStatus = "deduplicated"
-	Invalid      BatchItemResultViewStatus = "invalid"
+	BatchItemResultViewStatusAccepted     BatchItemResultViewStatus = "accepted"
+	BatchItemResultViewStatusConflict     BatchItemResultViewStatus = "conflict"
+	BatchItemResultViewStatusDeduplicated BatchItemResultViewStatus = "deduplicated"
+	BatchItemResultViewStatusInvalid      BatchItemResultViewStatus = "invalid"
+	BatchItemResultViewStatusPending      BatchItemResultViewStatus = "pending"
 )
 
 // Valid indicates whether the value is a known member of the BatchItemResultViewStatus enum.
 func (e BatchItemResultViewStatus) Valid() bool {
 	switch e {
-	case Accepted:
+	case BatchItemResultViewStatusAccepted:
 		return true
-	case Conflict:
+	case BatchItemResultViewStatusConflict:
 		return true
-	case Deduplicated:
+	case BatchItemResultViewStatusDeduplicated:
 		return true
-	case Invalid:
+	case BatchItemResultViewStatusInvalid:
+		return true
+	case BatchItemResultViewStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BatchJobViewStatus.
+const (
+	BatchJobViewStatusDone    BatchJobViewStatus = "done"
+	BatchJobViewStatusFailed  BatchJobViewStatus = "failed"
+	BatchJobViewStatusQueued  BatchJobViewStatus = "queued"
+	BatchJobViewStatusRunning BatchJobViewStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the BatchJobViewStatus enum.
+func (e BatchJobViewStatus) Valid() bool {
+	switch e {
+	case BatchJobViewStatusDone:
+		return true
+	case BatchJobViewStatusFailed:
+		return true
+	case BatchJobViewStatusQueued:
+		return true
+	case BatchJobViewStatusRunning:
 		return true
 	default:
 		return false
@@ -1261,10 +1288,41 @@ func (e SendQuoteBodyChannel) Valid() bool {
 	}
 }
 
+// Defines values for SenderRegistrationViewStatus.
+const (
+	SenderRegistrationViewStatusApproved   SenderRegistrationViewStatus = "approved"
+	SenderRegistrationViewStatusBlocked    SenderRegistrationViewStatus = "blocked"
+	SenderRegistrationViewStatusFailed     SenderRegistrationViewStatus = "failed"
+	SenderRegistrationViewStatusPending    SenderRegistrationViewStatus = "pending"
+	SenderRegistrationViewStatusRejected   SenderRegistrationViewStatus = "rejected"
+	SenderRegistrationViewStatusSubmitting SenderRegistrationViewStatus = "submitting"
+)
+
+// Valid indicates whether the value is a known member of the SenderRegistrationViewStatus enum.
+func (e SenderRegistrationViewStatus) Valid() bool {
+	switch e {
+	case SenderRegistrationViewStatusApproved:
+		return true
+	case SenderRegistrationViewStatusBlocked:
+		return true
+	case SenderRegistrationViewStatusFailed:
+		return true
+	case SenderRegistrationViewStatusPending:
+		return true
+	case SenderRegistrationViewStatusRejected:
+		return true
+	case SenderRegistrationViewStatusSubmitting:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SenderRequestViewState.
 const (
 	SenderRequestViewStateApproved         SenderRequestViewState = "approved"
 	SenderRequestViewStateChangesRequested SenderRequestViewState = "changes_requested"
+	SenderRequestViewStateRegistering      SenderRequestViewState = "registering"
 	SenderRequestViewStateRejected         SenderRequestViewState = "rejected"
 	SenderRequestViewStateSubmitted        SenderRequestViewState = "submitted"
 )
@@ -1275,6 +1333,8 @@ func (e SenderRequestViewState) Valid() bool {
 	case SenderRequestViewStateApproved:
 		return true
 	case SenderRequestViewStateChangesRequested:
+		return true
+	case SenderRequestViewStateRegistering:
 		return true
 	case SenderRequestViewStateRejected:
 		return true
@@ -2953,6 +3013,36 @@ const (
 func (e VerifyOtpParamsNotifyVersion) Valid() bool {
 	switch e {
 	case VerifyOtpParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateOutboundBatchJobParamsNotifyVersion.
+const (
+	CreateOutboundBatchJobParamsNotifyVersionN20261211 CreateOutboundBatchJobParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CreateOutboundBatchJobParamsNotifyVersion enum.
+func (e CreateOutboundBatchJobParamsNotifyVersion) Valid() bool {
+	switch e {
+	case CreateOutboundBatchJobParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetOutboundBatchJobParamsNotifyVersion.
+const (
+	GetOutboundBatchJobParamsNotifyVersionN20261211 GetOutboundBatchJobParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetOutboundBatchJobParamsNotifyVersion enum.
+func (e GetOutboundBatchJobParamsNotifyVersion) Valid() bool {
+	switch e {
+	case GetOutboundBatchJobParamsNotifyVersionN20261211:
 		return true
 	default:
 		return false
@@ -5217,15 +5307,50 @@ type BatchItemResultView struct {
 	ClientRef string `json:"clientRef"`
 
 	// Code Why a conflict or invalid item was refused, as POST /v1/outbound-messages would say
-	Code             *string                   `json:"code,omitempty"`
-	Detail           *string                   `json:"detail,omitempty"`
-	MessageId        *string                   `json:"messageId,omitempty"`
+	Code      *string `json:"code,omitempty"`
+	Detail    *string `json:"detail,omitempty"`
+	MessageId *string `json:"messageId,omitempty"`
+
+	// Status pending only in a background batch, until its chunk is accepted
 	Status           BatchItemResultViewStatus `json:"status"`
 	ValidationErrors *[]ErrorDetail            `json:"validationErrors"`
 }
 
-// BatchItemResultViewStatus defines model for BatchItemResultView.Status.
+// BatchItemResultViewStatus pending only in a background batch, until its chunk is accepted
 type BatchItemResultViewStatus string
+
+// BatchJobView Example: {"accepted":1,"clientRef":"campaign-7","createdAt":"2026-12-12T09:00:00Z","deduplicated":0,"id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e31","processed":1,"refused":0,"results":[{"clientRef":"campaign-7-row-1","messageId":"0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e21","status":"accepted"},{"clientRef":"campaign-7-row-2","status":"pending"}],"status":"running","total":2}
+type BatchJobView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BatchJobView.json
+	Schema    *string `json:"$schema,omitempty"`
+	Accepted  int64   `json:"accepted"`
+	ClientRef string  `json:"clientRef"`
+
+	// Code Why a failed job stopped (its pending items were not sent)
+	Code         *string    `json:"code,omitempty"`
+	CreatedAt    time.Time  `json:"createdAt"`
+	Deduplicated int64      `json:"deduplicated"`
+	FinishedAt   *time.Time `json:"finishedAt,omitempty"`
+	Id           string     `json:"id"`
+
+	// Processed Items with a result: refused by the schema at once, or accepted, deduplicated or refused since
+	Processed int64 `json:"processed"`
+
+	// Refused Conflict and invalid items
+	Refused int64 `json:"refused"`
+
+	// Results One per item, in request order; status pending until its chunk is accepted
+	Results *[]BatchItemResultView `json:"results"`
+	Status  BatchJobViewStatus     `json:"status"`
+
+	// Total Items in the request
+	Total int64 `json:"total"`
+}
+
+// BatchJobViewStatus defines model for BatchJobView.Status.
+type BatchJobViewStatus string
 
 // BatchView defines model for BatchView.
 type BatchView struct {
@@ -7162,7 +7287,10 @@ type RequestSenderIdRequest struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.notify.sys.codeinsyt.com/schemas/Request-sender-idRequest.json
-	Schema   *string `json:"$schema,omitempty"`
+	Schema *string `json:"$schema,omitempty"`
+
+	// OtpUrl For a sender of one-time codes: the page or app where the codes are used. Some networks carry codes only from a sender registered with it.
+	OtpUrl   *string `json:"otpUrl,omitempty"`
 	Purpose  string  `json:"purpose"`
 	Sample   string  `json:"sample"`
 	SenderId string  `json:"senderId"`
@@ -7605,6 +7733,30 @@ type SendWhatsAppBody struct {
 	To   *[]string `json:"to"`
 }
 
+// SenderNetworksView defines model for SenderNetworksView.
+type SenderNetworksView struct {
+	Approved int64 `json:"approved"`
+
+	// DocumentsRequired Approved, but the networks want the business's whitelisting documents; our team will be in touch
+	DocumentsRequired bool  `json:"documentsRequired"`
+	Pending           int64 `json:"pending"`
+	Total             int64 `json:"total"`
+}
+
+// SenderRegistrationView defines model for SenderRegistrationView.
+type SenderRegistrationView struct {
+	CheckedAt         *time.Time                   `json:"checkedAt,omitempty"`
+	DocumentsRequired *bool                        `json:"documentsRequired,omitempty"`
+	NextCheckAt       *time.Time                   `json:"nextCheckAt,omitempty"`
+	Note              *string                      `json:"note,omitempty"`
+	Provider          string                       `json:"provider"`
+	Status            SenderRegistrationViewStatus `json:"status"`
+	SubmittedAt       *time.Time                   `json:"submittedAt,omitempty"`
+}
+
+// SenderRegistrationViewStatus defines model for SenderRegistrationView.Status.
+type SenderRegistrationViewStatus string
+
 // SenderRequestView defines model for SenderRequestView.
 type SenderRequestView struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -7614,14 +7766,24 @@ type SenderRequestView struct {
 	CreatedAt time.Time  `json:"createdAt"`
 	DecidedAt *time.Time `json:"decidedAt,omitempty"`
 	Id        string     `json:"id"`
-	Purpose   string     `json:"purpose"`
+
+	// NeedsAttention Reviewers only: every submission failed on our side; approve by hand or reject
+	NeedsAttention *bool               `json:"needsAttention,omitempty"`
+	Networks       *SenderNetworksView `json:"networks,omitempty"`
+	OtpUrl         *string             `json:"otpUrl,omitempty"`
+	Purpose        string              `json:"purpose"`
 
 	// Registration Reviewers only: the carrier registration record
-	Registration *string                `json:"registration,omitempty"`
-	ReviewNote   *string                `json:"reviewNote,omitempty"`
-	Sample       string                 `json:"sample"`
-	SenderId     string                 `json:"senderId"`
-	State        SenderRequestViewState `json:"state"`
+	Registration *string `json:"registration,omitempty"`
+
+	// Registrations Reviewers only: each provider's review
+	Registrations *[]SenderRegistrationView `json:"registrations"`
+	ReviewNote    *string                   `json:"reviewNote,omitempty"`
+	Sample        string                    `json:"sample"`
+	SenderId      string                    `json:"senderId"`
+
+	// State registering: accepted and with the mobile networks; live once one approves
+	State SenderRequestViewState `json:"state"`
 
 	// TenantId Reviewers only
 	TenantId *string `json:"tenantId,omitempty"`
@@ -7631,7 +7793,7 @@ type SenderRequestView struct {
 	UpdatedAt  time.Time `json:"updatedAt"`
 }
 
-// SenderRequestViewState defines model for SenderRequestView.State.
+// SenderRequestViewState registering: accepted and with the mobile networks; live once one approves
 type SenderRequestViewState string
 
 // SetAutoTopUpRequest defines model for Set-auto-top-upRequest.
@@ -7766,6 +7928,20 @@ type SpendCapView struct {
 
 	// VelocityUntil When the new-workspace limit ends
 	VelocityUntil *time.Time `json:"velocityUntil,omitempty"`
+}
+
+// StartBatchJobInputBody Example: {"clientRef":"campaign-7","items":[{"category":"utility","channels":["sms"],"clientRef":"campaign-7-row-1","content":{"sms":{"text":"Ama, service starts at 9 on Sunday."}},"recipient":{"phone":"+233200000004","ref":"cust_01J9Z8K2M4"}},{"category":"utility","channels":["sms"],"clientRef":"campaign-7-row-2","content":{"sms":{"text":"Kofi, service starts at 9 on Sunday."}},"recipient":{"phone":"+233200000005","ref":"cust_01J9Z8K2M5"}}]}
+type StartBatchJobInputBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/StartBatchJobInputBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// ClientRef Names the job: sending it again with the same items returns the same job
+	ClientRef string `json:"clientRef"`
+
+	// Items As POST /v1/outbound-messages/batch: 1 to 1,000 sends, each with its own clientRef
+	Items *[]any `json:"items"`
 }
 
 // StepUpResponseBody defines model for StepUpResponseBody.
@@ -9147,6 +9323,24 @@ type VerifyOtpParams struct {
 // VerifyOtpParamsNotifyVersion defines parameters for VerifyOtp.
 type VerifyOtpParamsNotifyVersion string
 
+// CreateOutboundBatchJobParams defines parameters for CreateOutboundBatchJob.
+type CreateOutboundBatchJobParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *CreateOutboundBatchJobParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// CreateOutboundBatchJobParamsNotifyVersion defines parameters for CreateOutboundBatchJob.
+type CreateOutboundBatchJobParamsNotifyVersion string
+
+// GetOutboundBatchJobParams defines parameters for GetOutboundBatchJob.
+type GetOutboundBatchJobParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *GetOutboundBatchJobParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// GetOutboundBatchJobParamsNotifyVersion defines parameters for GetOutboundBatchJob.
+type GetOutboundBatchJobParamsNotifyVersion string
+
 // ListOutboundMessagesParams defines parameters for ListOutboundMessages.
 type ListOutboundMessagesParams struct {
 	// ClientRef Look up one message by your clientRef
@@ -10386,6 +10580,9 @@ type SendOtpJSONRequestBody = SendOTPBody
 
 // VerifyOtpJSONRequestBody defines body for VerifyOtp for application/json ContentType.
 type VerifyOtpJSONRequestBody = VerifyOTPBody
+
+// CreateOutboundBatchJobJSONRequestBody defines body for CreateOutboundBatchJob for application/json ContentType.
+type CreateOutboundBatchJobJSONRequestBody = StartBatchJobInputBody
 
 // SendOutboundMessageJSONRequestBody defines body for SendOutboundMessage for application/json ContentType.
 type SendOutboundMessageJSONRequestBody = SendOutboundBody

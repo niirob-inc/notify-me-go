@@ -3,8 +3,6 @@ package notifyme
 import (
 	"bytes"
 	"context"
-	crand "crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -22,7 +20,7 @@ import (
 const DefaultBaseURL = "https://api.notify.sys.codeinsyt.com"
 
 // Version is this SDK's version, sent in X-Notify-Me-Client.
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 const maxResponseBytes = 8 << 20
 
@@ -441,13 +439,6 @@ func encodeQuery(q any) (url.Values, error) {
 		out.Set(name, fmt.Sprint(f.Interface()))
 	}
 	return out, nil
-}
-
-// NewClientRef is a fresh random reference for a send.
-func NewClientRef() string {
-	var b [16]byte
-	_, _ = crand.Read(b[:])
-	return hex.EncodeToString(b[:])
 }
 
 // Ptr is a pointer to v, for the models' optional fields.

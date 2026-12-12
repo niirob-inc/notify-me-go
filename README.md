@@ -3,12 +3,21 @@
 `github.com/niirob-inc/notify-me-go`: SMS, WhatsApp, Telegram and email with
 channel fallback, webhooks and billing. No dependencies; Go 1.23+.
 
+```sh
+go get github.com/niirob-inc/notify-me-go@latest
+```
+
+```go
+import notifyme "github.com/niirob-inc/notify-me-go"
+```
+
 ```go
 client, err := notifyme.New(os.Getenv("NOTIFY_ME_API_KEY"))
 if err != nil {
 	return err
 }
 sent, err := client.Messages.Send(ctx, notifyme.SendOutboundBody{
+	ClientRef: "order-1042-shipped", // your id for this send: a retry never sends it twice
 	Recipient: notifyme.OutboundRecipientBody{Ref: "cust_1", Phone: notifyme.Ptr("+233200000000")},
 	Category:  notifyme.SendOutboundBodyCategoryUtility,
 	Content:   notifyme.Content{Sms: &notifyme.SMSContent{SenderId: "YourSender", Text: notifyme.Ptr("Hello")}},
