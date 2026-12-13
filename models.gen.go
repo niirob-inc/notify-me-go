@@ -7,24 +7,6 @@ import (
 	"time"
 )
 
-// Defines values for APIKeyViewEnv.
-const (
-	APIKeyViewEnvLive APIKeyViewEnv = "live"
-	APIKeyViewEnvTest APIKeyViewEnv = "test"
-)
-
-// Valid indicates whether the value is a known member of the APIKeyViewEnv enum.
-func (e APIKeyViewEnv) Valid() bool {
-	switch e {
-	case APIKeyViewEnvLive:
-		return true
-	case APIKeyViewEnvTest:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AdminChannelViewChannel.
 const (
 	AdminChannelViewChannelEmail              AdminChannelViewChannel = "email"
@@ -91,48 +73,6 @@ func (e AdminChannelViewState) Valid() bool {
 	case AdminChannelViewStateNotConfigured:
 		return true
 	case AdminChannelViewStateOff:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AudienceSendBodyCategory.
-const (
-	AudienceSendBodyCategoryMarketing AudienceSendBodyCategory = "marketing"
-	AudienceSendBodyCategoryUtility   AudienceSendBodyCategory = "utility"
-)
-
-// Valid indicates whether the value is a known member of the AudienceSendBodyCategory enum.
-func (e AudienceSendBodyCategory) Valid() bool {
-	switch e {
-	case AudienceSendBodyCategoryMarketing:
-		return true
-	case AudienceSendBodyCategoryUtility:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AudienceSendViewStatus.
-const (
-	AudienceSendViewStatusDone    AudienceSendViewStatus = "done"
-	AudienceSendViewStatusFailed  AudienceSendViewStatus = "failed"
-	AudienceSendViewStatusQueued  AudienceSendViewStatus = "queued"
-	AudienceSendViewStatusRunning AudienceSendViewStatus = "running"
-)
-
-// Valid indicates whether the value is a known member of the AudienceSendViewStatus enum.
-func (e AudienceSendViewStatus) Valid() bool {
-	switch e {
-	case AudienceSendViewStatusDone:
-		return true
-	case AudienceSendViewStatusFailed:
-		return true
-	case AudienceSendViewStatusQueued:
-		return true
-	case AudienceSendViewStatusRunning:
 		return true
 	default:
 		return false
@@ -280,6 +220,141 @@ func (e BatchJobViewStatus) Valid() bool {
 	case BatchJobViewStatusQueued:
 		return true
 	case BatchJobViewStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastRecipientViewStatus.
+const (
+	BroadcastRecipientViewStatusAccepted     BroadcastRecipientViewStatus = "accepted"
+	BroadcastRecipientViewStatusDeduplicated BroadcastRecipientViewStatus = "deduplicated"
+	BroadcastRecipientViewStatusRefused      BroadcastRecipientViewStatus = "refused"
+	BroadcastRecipientViewStatusSkipped      BroadcastRecipientViewStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastRecipientViewStatus enum.
+func (e BroadcastRecipientViewStatus) Valid() bool {
+	switch e {
+	case BroadcastRecipientViewStatusAccepted:
+		return true
+	case BroadcastRecipientViewStatusDeduplicated:
+		return true
+	case BroadcastRecipientViewStatusRefused:
+		return true
+	case BroadcastRecipientViewStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastScheduleBodyMode.
+const (
+	BroadcastScheduleBodyModeAt    BroadcastScheduleBodyMode = "at"
+	BroadcastScheduleBodyModeEmpty BroadcastScheduleBodyMode = ""
+	BroadcastScheduleBodyModeLocal BroadcastScheduleBodyMode = "local"
+	BroadcastScheduleBodyModeNow   BroadcastScheduleBodyMode = "now"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastScheduleBodyMode enum.
+func (e BroadcastScheduleBodyMode) Valid() bool {
+	switch e {
+	case BroadcastScheduleBodyModeAt:
+		return true
+	case BroadcastScheduleBodyModeEmpty:
+		return true
+	case BroadcastScheduleBodyModeLocal:
+		return true
+	case BroadcastScheduleBodyModeNow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastSpecBodyCategory.
+const (
+	BroadcastSpecBodyCategoryMarketing BroadcastSpecBodyCategory = "marketing"
+	BroadcastSpecBodyCategoryUtility   BroadcastSpecBodyCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastSpecBodyCategory enum.
+func (e BroadcastSpecBodyCategory) Valid() bool {
+	switch e {
+	case BroadcastSpecBodyCategoryMarketing:
+		return true
+	case BroadcastSpecBodyCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastViewSchedule.
+const (
+	BroadcastViewScheduleAt    BroadcastViewSchedule = "at"
+	BroadcastViewScheduleLocal BroadcastViewSchedule = "local"
+	BroadcastViewScheduleNow   BroadcastViewSchedule = "now"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastViewSchedule enum.
+func (e BroadcastViewSchedule) Valid() bool {
+	switch e {
+	case BroadcastViewScheduleAt:
+		return true
+	case BroadcastViewScheduleLocal:
+		return true
+	case BroadcastViewScheduleNow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastViewSource.
+const (
+	BroadcastViewSourceContacts BroadcastViewSource = "contacts"
+	BroadcastViewSourceList     BroadcastViewSource = "list"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastViewSource enum.
+func (e BroadcastViewSource) Valid() bool {
+	switch e {
+	case BroadcastViewSourceContacts:
+		return true
+	case BroadcastViewSourceList:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastViewStatus.
+const (
+	BroadcastViewStatusCancelled BroadcastViewStatus = "cancelled"
+	BroadcastViewStatusDone      BroadcastViewStatus = "done"
+	BroadcastViewStatusFailed    BroadcastViewStatus = "failed"
+	BroadcastViewStatusQueued    BroadcastViewStatus = "queued"
+	BroadcastViewStatusRunning   BroadcastViewStatus = "running"
+	BroadcastViewStatusStopped   BroadcastViewStatus = "stopped"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastViewStatus enum.
+func (e BroadcastViewStatus) Valid() bool {
+	switch e {
+	case BroadcastViewStatusCancelled:
+		return true
+	case BroadcastViewStatusDone:
+		return true
+	case BroadcastViewStatusFailed:
+		return true
+	case BroadcastViewStatusQueued:
+		return true
+	case BroadcastViewStatusRunning:
+		return true
+	case BroadcastViewStatusStopped:
 		return true
 	default:
 		return false
@@ -928,6 +1003,27 @@ func (e OutboundLinkViewKind) Valid() bool {
 	}
 }
 
+// Defines values for OutcomeCategoryViewCategory.
+const (
+	OutcomeCategoryViewCategoryAuthentication OutcomeCategoryViewCategory = "authentication"
+	OutcomeCategoryViewCategoryMarketing      OutcomeCategoryViewCategory = "marketing"
+	OutcomeCategoryViewCategoryUtility        OutcomeCategoryViewCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the OutcomeCategoryViewCategory enum.
+func (e OutcomeCategoryViewCategory) Valid() bool {
+	switch e {
+	case OutcomeCategoryViewCategoryAuthentication:
+		return true
+	case OutcomeCategoryViewCategoryMarketing:
+		return true
+	case OutcomeCategoryViewCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PortalEnvSwitchRequestEnv.
 const (
 	PortalEnvSwitchRequestEnvLive PortalEnvSwitchRequestEnv = "live"
@@ -1408,6 +1504,24 @@ func (e SignupCompletedResponseBodyRole) Valid() bool {
 	}
 }
 
+// Defines values for StartBroadcastBodyCategory.
+const (
+	StartBroadcastBodyCategoryMarketing StartBroadcastBodyCategory = "marketing"
+	StartBroadcastBodyCategoryUtility   StartBroadcastBodyCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the StartBroadcastBodyCategory enum.
+func (e StartBroadcastBodyCategory) Valid() bool {
+	switch e {
+	case StartBroadcastBodyCategoryMarketing:
+		return true
+	case StartBroadcastBodyCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SupabaseEmailSettingsLanguage.
 const (
 	SupabaseEmailSettingsLanguageEn SupabaseEmailSettingsLanguage = "en"
@@ -1789,6 +1903,24 @@ func (e WhatsAppTemplateBodyCategory) Valid() bool {
 	}
 }
 
+// Defines values for WorkspaceKeyViewEnv.
+const (
+	WorkspaceKeyViewEnvLive WorkspaceKeyViewEnv = "live"
+	WorkspaceKeyViewEnvTest WorkspaceKeyViewEnv = "test"
+)
+
+// Valid indicates whether the value is a known member of the WorkspaceKeyViewEnv enum.
+func (e WorkspaceKeyViewEnv) Valid() bool {
+	switch e {
+	case WorkspaceKeyViewEnvLive:
+		return true
+	case WorkspaceKeyViewEnvTest:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WorkspaceKeysResponseBodyEnv.
 const (
 	WorkspaceKeysResponseBodyEnvLive WorkspaceKeysResponseBodyEnv = "live"
@@ -1972,51 +2104,6 @@ func (e ResetTestCreditParamsNotifyVersion) Valid() bool {
 	}
 }
 
-// Defines values for ListAudienceSendsParamsNotifyVersion.
-const (
-	ListAudienceSendsParamsNotifyVersionN20261211 ListAudienceSendsParamsNotifyVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the ListAudienceSendsParamsNotifyVersion enum.
-func (e ListAudienceSendsParamsNotifyVersion) Valid() bool {
-	switch e {
-	case ListAudienceSendsParamsNotifyVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateAudienceSendParamsNotifyVersion.
-const (
-	CreateAudienceSendParamsNotifyVersionN20261211 CreateAudienceSendParamsNotifyVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the CreateAudienceSendParamsNotifyVersion enum.
-func (e CreateAudienceSendParamsNotifyVersion) Valid() bool {
-	switch e {
-	case CreateAudienceSendParamsNotifyVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for GetAudienceSendParamsNotifyVersion.
-const (
-	GetAudienceSendParamsNotifyVersionN20261211 GetAudienceSendParamsNotifyVersion = "2026-12-11"
-)
-
-// Valid indicates whether the value is a known member of the GetAudienceSendParamsNotifyVersion enum.
-func (e GetAudienceSendParamsNotifyVersion) Valid() bool {
-	switch e {
-	case GetAudienceSendParamsNotifyVersionN20261211:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ListAuditLogParamsGroup.
 const (
 	ListAuditLogParamsGroupBilling   ListAuditLogParamsGroup = "billing"
@@ -2170,6 +2257,153 @@ const (
 func (e GetBatchParamsNotifyVersion) Valid() bool {
 	switch e {
 	case GetBatchParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBroadcastsParamsNotifyVersion.
+const (
+	ListBroadcastsParamsNotifyVersionN20261211 ListBroadcastsParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastsParamsNotifyVersion enum.
+func (e ListBroadcastsParamsNotifyVersion) Valid() bool {
+	switch e {
+	case ListBroadcastsParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for StartBroadcastParamsNotifyVersion.
+const (
+	StartBroadcastParamsNotifyVersionN20261211 StartBroadcastParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the StartBroadcastParamsNotifyVersion enum.
+func (e StartBroadcastParamsNotifyVersion) Valid() bool {
+	switch e {
+	case StartBroadcastParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PreviewBroadcastParamsNotifyVersion.
+const (
+	PreviewBroadcastParamsNotifyVersionN20261211 PreviewBroadcastParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the PreviewBroadcastParamsNotifyVersion enum.
+func (e PreviewBroadcastParamsNotifyVersion) Valid() bool {
+	switch e {
+	case PreviewBroadcastParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PreviewBroadcastIssuesParamsNotifyVersion.
+const (
+	PreviewBroadcastIssuesParamsNotifyVersionN20261211 PreviewBroadcastIssuesParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the PreviewBroadcastIssuesParamsNotifyVersion enum.
+func (e PreviewBroadcastIssuesParamsNotifyVersion) Valid() bool {
+	switch e {
+	case PreviewBroadcastIssuesParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetBroadcastParamsNotifyVersion.
+const (
+	GetBroadcastParamsNotifyVersionN20261211 GetBroadcastParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetBroadcastParamsNotifyVersion enum.
+func (e GetBroadcastParamsNotifyVersion) Valid() bool {
+	switch e {
+	case GetBroadcastParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CancelBroadcastParamsNotifyVersion.
+const (
+	CancelBroadcastParamsNotifyVersionN20261211 CancelBroadcastParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CancelBroadcastParamsNotifyVersion enum.
+func (e CancelBroadcastParamsNotifyVersion) Valid() bool {
+	switch e {
+	case CancelBroadcastParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBroadcastRecipientsParamsStatus.
+const (
+	ListBroadcastRecipientsParamsStatusAccepted     ListBroadcastRecipientsParamsStatus = "accepted"
+	ListBroadcastRecipientsParamsStatusDeduplicated ListBroadcastRecipientsParamsStatus = "deduplicated"
+	ListBroadcastRecipientsParamsStatusEmpty        ListBroadcastRecipientsParamsStatus = ""
+	ListBroadcastRecipientsParamsStatusRefused      ListBroadcastRecipientsParamsStatus = "refused"
+	ListBroadcastRecipientsParamsStatusSkipped      ListBroadcastRecipientsParamsStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastRecipientsParamsStatus enum.
+func (e ListBroadcastRecipientsParamsStatus) Valid() bool {
+	switch e {
+	case ListBroadcastRecipientsParamsStatusAccepted:
+		return true
+	case ListBroadcastRecipientsParamsStatusDeduplicated:
+		return true
+	case ListBroadcastRecipientsParamsStatusEmpty:
+		return true
+	case ListBroadcastRecipientsParamsStatusRefused:
+		return true
+	case ListBroadcastRecipientsParamsStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListBroadcastRecipientsParamsNotifyVersion.
+const (
+	ListBroadcastRecipientsParamsNotifyVersionN20261211 ListBroadcastRecipientsParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ListBroadcastRecipientsParamsNotifyVersion enum.
+func (e ListBroadcastRecipientsParamsNotifyVersion) Valid() bool {
+	switch e {
+	case ListBroadcastRecipientsParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResumeBroadcastParamsNotifyVersion.
+const (
+	ResumeBroadcastParamsNotifyVersionN20261211 ResumeBroadcastParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the ResumeBroadcastParamsNotifyVersion enum.
+func (e ResumeBroadcastParamsNotifyVersion) Valid() bool {
+	switch e {
+	case ResumeBroadcastParamsNotifyVersionN20261211:
 		return true
 	default:
 		return false
@@ -3100,6 +3334,60 @@ func (e ListOutboundMessagesParamsSandbox) Valid() bool {
 	case ListOutboundMessagesParamsSandboxFalse:
 		return true
 	case ListOutboundMessagesParamsSandboxTrue:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListOutboundMessagesParamsCategory.
+const (
+	ListOutboundMessagesParamsCategoryAuthentication ListOutboundMessagesParamsCategory = "authentication"
+	ListOutboundMessagesParamsCategoryEmpty          ListOutboundMessagesParamsCategory = ""
+	ListOutboundMessagesParamsCategoryMarketing      ListOutboundMessagesParamsCategory = "marketing"
+	ListOutboundMessagesParamsCategoryUtility        ListOutboundMessagesParamsCategory = "utility"
+)
+
+// Valid indicates whether the value is a known member of the ListOutboundMessagesParamsCategory enum.
+func (e ListOutboundMessagesParamsCategory) Valid() bool {
+	switch e {
+	case ListOutboundMessagesParamsCategoryAuthentication:
+		return true
+	case ListOutboundMessagesParamsCategoryEmpty:
+		return true
+	case ListOutboundMessagesParamsCategoryMarketing:
+		return true
+	case ListOutboundMessagesParamsCategoryUtility:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListOutboundMessagesParamsChannel.
+const (
+	ListOutboundMessagesParamsChannelEmail              ListOutboundMessagesParamsChannel = "email"
+	ListOutboundMessagesParamsChannelEmpty              ListOutboundMessagesParamsChannel = ""
+	ListOutboundMessagesParamsChannelSms                ListOutboundMessagesParamsChannel = "sms"
+	ListOutboundMessagesParamsChannelTelegram           ListOutboundMessagesParamsChannel = "telegram"
+	ListOutboundMessagesParamsChannelWhatsapp           ListOutboundMessagesParamsChannel = "whatsapp"
+	ListOutboundMessagesParamsChannelWhatsappUnofficial ListOutboundMessagesParamsChannel = "whatsapp_unofficial"
+)
+
+// Valid indicates whether the value is a known member of the ListOutboundMessagesParamsChannel enum.
+func (e ListOutboundMessagesParamsChannel) Valid() bool {
+	switch e {
+	case ListOutboundMessagesParamsChannelEmail:
+		return true
+	case ListOutboundMessagesParamsChannelEmpty:
+		return true
+	case ListOutboundMessagesParamsChannelSms:
+		return true
+	case ListOutboundMessagesParamsChannelTelegram:
+		return true
+	case ListOutboundMessagesParamsChannelWhatsapp:
+		return true
+	case ListOutboundMessagesParamsChannelWhatsappUnofficial:
 		return true
 	default:
 		return false
@@ -4090,6 +4378,36 @@ func (e PortalStepUpFinishParamsNotifyVersion) Valid() bool {
 	}
 }
 
+// Defines values for CreateRecipientListParamsNotifyVersion.
+const (
+	CreateRecipientListParamsNotifyVersionN20261211 CreateRecipientListParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the CreateRecipientListParamsNotifyVersion enum.
+func (e CreateRecipientListParamsNotifyVersion) Valid() bool {
+	switch e {
+	case CreateRecipientListParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AppendRecipientListParamsNotifyVersion.
+const (
+	AppendRecipientListParamsNotifyVersionN20261211 AppendRecipientListParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the AppendRecipientListParamsNotifyVersion enum.
+func (e AppendRecipientListParamsNotifyVersion) Valid() bool {
+	switch e {
+	case AppendRecipientListParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EraseRecipientParamsNotifyVersion.
 const (
 	EraseRecipientParamsNotifyVersionN20261211 EraseRecipientParamsNotifyVersion = "2026-12-11"
@@ -4618,6 +4936,21 @@ func (e GetUsageParamsNotifyVersion) Valid() bool {
 	}
 }
 
+// Defines values for GetUsageOutcomesParamsNotifyVersion.
+const (
+	GetUsageOutcomesParamsNotifyVersionN20261211 GetUsageOutcomesParamsNotifyVersion = "2026-12-11"
+)
+
+// Valid indicates whether the value is a known member of the GetUsageOutcomesParamsNotifyVersion enum.
+func (e GetUsageOutcomesParamsNotifyVersion) Valid() bool {
+	switch e {
+	case GetUsageOutcomesParamsNotifyVersionN20261211:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetWebhookParamsNotifyVersion.
 const (
 	GetWebhookParamsNotifyVersionN20261211 GetWebhookParamsNotifyVersion = "2026-12-11"
@@ -5023,28 +5356,6 @@ func (e OnboardWhatsappParamsNotifyVersion) Valid() bool {
 	}
 }
 
-// APIKeyView defines model for APIKeyView.
-type APIKeyView struct {
-	// ApiVersion The dated API version the key is pinned to: requests without a Notify-Version header run on it
-	ApiVersion string `json:"apiVersion"`
-	CreatedAt  string `json:"createdAt"`
-
-	// Env test keys act on the workspace's test mode; live keys send for real
-	Env       APIKeyViewEnv `json:"env"`
-	ExpiresAt *string       `json:"expiresAt,omitempty"`
-	Id        string        `json:"id"`
-	Lookup    string        `json:"lookup"`
-	Name      string        `json:"name"`
-
-	// Prefix The key's public part, e.g. nm_live_AbC123, to recognise it by
-	Prefix    string    `json:"prefix"`
-	RevokedAt *string   `json:"revokedAt,omitempty"`
-	Scopes    *[]string `json:"scopes"`
-}
-
-// APIKeyViewEnv test keys act on the workspace's test mode; live keys send for real
-type APIKeyViewEnv string
-
 // AcceptWhatsappUnofficialRiskRequest defines model for Accept-whatsapp-unofficial-riskRequest.
 type AcceptWhatsappUnofficialRiskRequest struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -5117,6 +5428,15 @@ type AdminChannelsResponseBody struct {
 	Items *[]AdminChannelView `json:"items"`
 }
 
+// AppendRecipientListBody defines model for AppendRecipientListBody.
+type AppendRecipientListBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/AppendRecipientListBody.json
+	Schema *string             `json:"$schema,omitempty"`
+	Rows   *[]RecipientRowBody `json:"rows"`
+}
+
 // AttemptView defines model for AttemptView.
 type AttemptView struct {
 	Channel           string     `json:"channel"`
@@ -5144,53 +5464,6 @@ type AudienceBody struct {
 	Segment    *string          `json:"segment,omitempty"`
 	Tag        *string          `json:"tag,omitempty"`
 }
-
-// AudienceSendBody defines model for AudienceSendBody.
-type AudienceSendBody struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.notify.sys.codeinsyt.com/schemas/AudienceSendBody.json
-	Schema   *string                  `json:"$schema,omitempty"`
-	Audience AudienceBody             `json:"audience"`
-	Category AudienceSendBodyCategory `json:"category"`
-
-	// Channels Channel order; omit for your default for the category
-	Channels *[]string `json:"channels"`
-
-	// ClientRef Your id for this send; a repeat answers the first send
-	ClientRef string     `json:"clientRef"`
-	Content   Content    `json:"content"`
-	ExpiresAt *time.Time `json:"expiresAt,omitempty"`
-}
-
-// AudienceSendBodyCategory defines model for AudienceSendBody.Category.
-type AudienceSendBodyCategory string
-
-// AudienceSendView defines model for AudienceSendView.
-type AudienceSendView struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.notify.sys.codeinsyt.com/schemas/AudienceSendView.json
-	Schema *string `json:"$schema,omitempty"`
-
-	// Accepted Messages accepted (see GET /v1/outbound-messages, metadata audienceSend)
-	Accepted   int64      `json:"accepted"`
-	Category   string     `json:"category"`
-	ClientRef  string     `json:"clientRef"`
-	CreatedAt  time.Time  `json:"createdAt"`
-	FinishedAt *time.Time `json:"finishedAt,omitempty"`
-	Id         string     `json:"id"`
-
-	// Matched Contacts in the audience so far
-	Matched int64 `json:"matched"`
-
-	// Refused Contacts skipped: no usable channel, opted out, or a variable without a value
-	Refused int64                  `json:"refused"`
-	Status  AudienceSendViewStatus `json:"status"`
-}
-
-// AudienceSendViewStatus defines model for AudienceSendView.Status.
-type AudienceSendViewStatus string
 
 // AuditActorView defines model for AuditActorView.
 type AuditActorView struct {
@@ -5372,6 +5645,233 @@ type BatchView struct {
 	// UnitsPerRecipient Billable SMS parts per recipient. For a personalised batch, the largest message's parts; each message is priced at its own.
 	UnitsPerRecipient int64 `json:"unitsPerRecipient"`
 }
+
+// BroadcastIssueView defines model for BroadcastIssueView.
+type BroadcastIssueView struct {
+	Email   *string   `json:"email,omitempty"`
+	Issues  *[]string `json:"issues"`
+	Missing *[]string `json:"missing"`
+	Phone   *string   `json:"phone,omitempty"`
+	Ref     *string   `json:"ref,omitempty"`
+
+	// Row From 1, in upload order
+	Row int64 `json:"row"`
+}
+
+// BroadcastIssuesView Example: {"items":[{"issues":["invalid_phone"],"phone":"02000","row":3}]}
+type BroadcastIssuesView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastIssuesView.json
+	Schema *string               `json:"$schema,omitempty"`
+	Items  *[]BroadcastIssueView `json:"items"`
+}
+
+// BroadcastListView Example: {"items":[{"accepted":2,"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","createdAt":"2026-12-13T09:00:00Z","finishedAt":"2026-12-13T09:00:09Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e51","planned":2,"processed":2,"refused":0,"schedule":"now","skipped":0,"source":"list","startedAt":"2026-12-13T09:00:00Z","status":"done","updatedAt":"2026-12-13T09:00:09Z"}]}
+type BroadcastListView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastListView.json
+	Schema *string          `json:"$schema,omitempty"`
+	Items  *[]BroadcastView `json:"items"`
+}
+
+// BroadcastPreviewView Example: {"blocked":0,"columns":["first_name","branch"],"firstStart":"2026-12-14T08:00:00Z","issues":{"duplicate":0,"invalid_email":0,"invalid_phone":0,"invalid_ref":0,"missing_values":0,"no_address":0},"lastStart":"2026-12-14T08:15:00Z","missingValues":{},"problems":[],"quiet":0,"quotes":[{"amountMinor":70,"channel":"sms","currency":"GHS","parts":1,"simulated":false}],"recipients":2,"sendable":2,"skipped":0,"unknownZone":0}
+type BroadcastPreviewView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastPreviewView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AtLeast The audience is at least this large
+	AtLeast *bool `json:"atLeast,omitempty"`
+
+	// Blocked Rows missing a variable's value: fill them, or skipMissing
+	Blocked    int64      `json:"blocked"`
+	Columns    *[]string  `json:"columns"`
+	FirstStart *time.Time `json:"firstStart,omitempty"`
+
+	// Issues Rows by issue: invalid_phone, invalid_email, invalid_ref, duplicate, no_address, missing_values
+	Issues    map[string]int64 `json:"issues"`
+	LastStart *time.Time       `json:"lastStart,omitempty"`
+
+	// MissingValues Rows by variable they have no value for
+	MissingValues map[string]int64 `json:"missingValues"`
+
+	// Problems What stops it from starting; empty when it can start
+	Problems *[]BroadcastProblemView `json:"problems"`
+
+	// Quiet Marketing that starts between 21:00 and 08:00 the recipient's time
+	Quiet      int64                 `json:"quiet"`
+	Quotes     *[]BroadcastQuoteView `json:"quotes"`
+	Recipients int64                 `json:"recipients"`
+	Sendable   int64                 `json:"sendable"`
+
+	// Skipped Duplicates, rows without an address, and (contacts, or skipMissing) those missing a value
+	Skipped     int64 `json:"skipped"`
+	UnknownZone int64 `json:"unknownZone"`
+}
+
+// BroadcastProblemView defines model for BroadcastProblemView.
+type BroadcastProblemView struct {
+	Code   string  `json:"code"`
+	Detail string  `json:"detail"`
+	Field  *string `json:"field,omitempty"`
+
+	// Names The variables concerned
+	Names *[]string `json:"names"`
+}
+
+// BroadcastQuoteView defines model for BroadcastQuoteView.
+type BroadcastQuoteView struct {
+	// AmountMinor Every message on this channel; SMS at its longest text
+	AmountMinor int64  `json:"amountMinor"`
+	Channel     string `json:"channel"`
+	Currency    string `json:"currency"`
+
+	// Estimate Priced over a sample of contacts and scaled
+	Estimate *bool `json:"estimate,omitempty"`
+
+	// Parts SMS parts of the longest text
+	Parts     *int64 `json:"parts,omitempty"`
+	Simulated bool   `json:"simulated"`
+
+	// Unpriced Recipients with no price on this channel
+	Unpriced *int64 `json:"unpriced,omitempty"`
+
+	// Unsynthetic In test mode: recipients that are not test numbers
+	Unsynthetic *int64 `json:"unsynthetic,omitempty"`
+}
+
+// BroadcastRecipientView defines model for BroadcastRecipientView.
+type BroadcastRecipientView struct {
+	// Code Why it was refused or skipped
+	Code         *string                      `json:"code,omitempty"`
+	MessageId    *string                      `json:"messageId,omitempty"`
+	RecipientRef string                       `json:"recipientRef"`
+	Row          int64                        `json:"row"`
+	Status       BroadcastRecipientViewStatus `json:"status"`
+}
+
+// BroadcastRecipientViewStatus defines model for BroadcastRecipientView.Status.
+type BroadcastRecipientViewStatus string
+
+// BroadcastRecipientsView Example: {"items":[{"messageId":"0192f6c1-9a2b-7c3d-8e4f-5a6b7c8d9e21","recipientRef":"member-1","row":1,"status":"accepted"},{"code":"duplicate","recipientRef":"p_5f1c0a9e2b7d4c3a8e6f1b0d","row":2,"status":"skipped"}]}
+type BroadcastRecipientsView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastRecipientsView.json
+	Schema *string                   `json:"$schema,omitempty"`
+	Items  *[]BroadcastRecipientView `json:"items"`
+
+	// NextAfter Pass as ?after= for the next page
+	NextAfter *int64 `json:"nextAfter,omitempty"`
+}
+
+// BroadcastScheduleBody defines model for BroadcastScheduleBody.
+type BroadcastScheduleBody struct {
+	// At mode at: when; at most 30 days ahead
+	At *time.Time `json:"at,omitempty"`
+
+	// LocalDate mode local: the day; omit for the next such time
+	LocalDate *string `json:"localDate,omitempty"`
+
+	// LocalTime mode local: HH:MM in each recipient's zone
+	LocalTime *string `json:"localTime,omitempty"`
+
+	// Mode now (default), at a time, or at a local time in each recipient's zone
+	Mode *BroadcastScheduleBodyMode `json:"mode,omitempty"`
+
+	// ThrottleMinutes Spread the starts evenly over this many minutes
+	ThrottleMinutes *int64 `json:"throttleMinutes,omitempty"`
+
+	// TimeZone mode local: the zone for recipients whose number does not say one (IANA)
+	TimeZone *string `json:"timeZone,omitempty"`
+}
+
+// BroadcastScheduleBodyMode now (default), at a time, or at a local time in each recipient's zone
+type BroadcastScheduleBodyMode string
+
+// BroadcastSourceBody defines model for BroadcastSourceBody.
+type BroadcastSourceBody struct {
+	Audience *AudienceBody `json:"audience,omitempty"`
+
+	// List An uploaded list (POST /v1/recipient-lists)
+	List *string `json:"list,omitempty"`
+}
+
+// BroadcastSpecBody defines model for BroadcastSpecBody.
+type BroadcastSpecBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastSpecBody.json
+	Schema   *string                   `json:"$schema,omitempty"`
+	Category BroadcastSpecBodyCategory `json:"category"`
+
+	// Channels As for one send
+	Channels *[]string `json:"channels"`
+	Content  Content   `json:"content"`
+
+	// ExpiresAfterSeconds Each message expires this long after it starts; omit for the default
+	ExpiresAfterSeconds *int64                 `json:"expiresAfterSeconds,omitempty"`
+	Fallback            *OutboundFallbackBody  `json:"fallback,omitempty"`
+	Metadata            *map[string]string     `json:"metadata,omitempty"`
+	OptOutLink          *bool                  `json:"optOutLink,omitempty"`
+	Schedule            *BroadcastScheduleBody `json:"schedule,omitempty"`
+
+	// Sensitive As for one send: starts now, unspread
+	Sensitive *bool `json:"sensitive,omitempty"`
+
+	// SkipMissing Skip list rows missing a variable's value instead of refusing to start
+	SkipMissing *bool               `json:"skipMissing,omitempty"`
+	Source      BroadcastSourceBody `json:"source"`
+	TrackLinks  *bool               `json:"trackLinks,omitempty"`
+}
+
+// BroadcastSpecBodyCategory defines model for BroadcastSpecBody.Category.
+type BroadcastSpecBodyCategory string
+
+// BroadcastView Example: {"accepted":1,"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","createdAt":"2026-12-13T09:00:00Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e51","planned":2,"processed":1,"refused":0,"schedule":"local","skipped":0,"source":"list","startedAt":"2026-12-13T09:00:00Z","status":"running","updatedAt":"2026-12-13T09:00:05Z"}
+type BroadcastView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/BroadcastView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Accepted Messages accepted (GET /v1/outbound-messages?broadcast=)
+	Accepted   int64      `json:"accepted"`
+	Category   string     `json:"category"`
+	Channels   *[]string  `json:"channels"`
+	ClientRef  string     `json:"clientRef"`
+	CreatedAt  time.Time  `json:"createdAt"`
+	FinishedAt *time.Time `json:"finishedAt,omitempty"`
+	Id         string     `json:"id"`
+
+	// Planned Recipients when it started
+	Planned int64 `json:"planned"`
+
+	// Processed How many of planned are handled so far
+	Processed int64                 `json:"processed"`
+	Refused   int64                 `json:"refused"`
+	Schedule  BroadcastViewSchedule `json:"schedule"`
+	Skipped   int64                 `json:"skipped"`
+	Source    BroadcastViewSource   `json:"source"`
+	StartedAt time.Time             `json:"startedAt"`
+
+	// Status stopped: out of credit or over the spend cap (stopCode); resume when there is room
+	Status    BroadcastViewStatus `json:"status"`
+	StopCode  *string             `json:"stopCode,omitempty"`
+	UpdatedAt time.Time           `json:"updatedAt"`
+}
+
+// BroadcastViewSchedule defines model for BroadcastView.Schedule.
+type BroadcastViewSchedule string
+
+// BroadcastViewSource defines model for BroadcastView.Source.
+type BroadcastViewSource string
+
+// BroadcastViewStatus stopped: out of credit or over the spend cap (stopCode); resume when there is room
+type BroadcastViewStatus string
 
 // ButtonParam defines model for ButtonParam.
 type ButtonParam struct {
@@ -5639,17 +6139,32 @@ type CountContactsResponse struct {
 	Count   int64 `json:"count"`
 }
 
+// CreateRecipientListBody Example: {"region":"GH","rows":[{"phone":"0200000001","ref":"member-1","vars":{"branch":"Tema","first_name":"Ama"}},{"phone":"+233200000002","vars":{"branch":"Accra","first_name":"Kofi"}}]}
+type CreateRecipientListBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/CreateRecipientListBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Region The country national numbers are read for (ISO 3166 alpha-2, e.g. GH)
+	Region string `json:"region"`
+
+	// Rows Up to 2,000 rows a request; add more with POST /v1/recipient-lists/{id}/rows
+	Rows *[]RecipientRowBody `json:"rows"`
+}
+
 // CreatedWebhookEndpointResponseBody defines model for CreatedWebhookEndpointResponseBody.
 type CreatedWebhookEndpointResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.notify.sys.codeinsyt.com/schemas/CreatedWebhookEndpointResponseBody.json
-	Schema      *string   `json:"$schema,omitempty"`
-	CreatedAt   string    `json:"createdAt"`
-	Description string    `json:"description"`
-	Enabled     bool      `json:"enabled"`
-	EventTypes  *[]string `json:"eventTypes"`
-	Id          string    `json:"id"`
+	Schema      *string                    `json:"$schema,omitempty"`
+	CreatedAt   string                     `json:"createdAt"`
+	Description string                     `json:"description"`
+	Enabled     bool                       `json:"enabled"`
+	EventTypes  *[]string                  `json:"eventTypes"`
+	Health      *WebhookEndpointHealthView `json:"health,omitempty"`
+	Id          string                     `json:"id"`
 
 	// Secret Signing secret; shown only now
 	Secret string `json:"secret"`
@@ -6411,15 +6926,6 @@ type LedgerEntryView struct {
 	Ref         *string `json:"ref,omitempty"`
 }
 
-// ListAudienceSendsResponse defines model for List-audience-sendsResponse.
-type ListAudienceSendsResponse struct {
-	// Schema A URL to the JSON Schema for this object.
-	//
-	// Example: https://api.notify.sys.codeinsyt.com/schemas/List-audience-sendsResponse.json
-	Schema *string             `json:"$schema,omitempty"`
-	Items  *[]AudienceSendView `json:"items"`
-}
-
 // ListContactFieldsResponse defines model for List-contact-fieldsResponse.
 type ListContactFieldsResponse struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -6865,11 +7371,14 @@ type OutboundMessageView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.notify.sys.codeinsyt.com/schemas/OutboundMessageView.json
-	Schema    *string        `json:"$schema,omitempty"`
-	Attempts  *[]AttemptView `json:"attempts"`
-	Category  string         `json:"category"`
-	Channels  *[]string      `json:"channels"`
-	ClientRef string         `json:"clientRef"`
+	Schema   *string        `json:"$schema,omitempty"`
+	Attempts *[]AttemptView `json:"attempts"`
+
+	// BroadcastId The broadcast that sent the message (POST /v1/broadcasts)
+	BroadcastId *string   `json:"broadcastId,omitempty"`
+	Category    string    `json:"category"`
+	Channels    *[]string `json:"channels"`
+	ClientRef   string    `json:"clientRef"`
 
 	// Content The content as sent; {redacted:true} for a sensitive message, {redacted:true,expired:true} once past the 90-day content window, null once the recipient's erasure covers the message (recipientErased), from the moment the erasure starts, and {redacted:true,withheld:true} for a reader without messages:content
 	Content       any       `json:"content"`
@@ -6915,6 +7424,79 @@ type OutboundRecipientBody struct {
 
 	// Ref Your opaque recipient key ([A-Za-z0-9_:.-]); never a phone number or email
 	Ref string `json:"ref"`
+}
+
+// OutcomeCategoryView defines model for OutcomeCategoryView.
+type OutcomeCategoryView struct {
+	Category  OutcomeCategoryViewCategory `json:"category"`
+	CostMinor int64                       `json:"costMinor"`
+	Delivered int64                       `json:"delivered"`
+	Failed    int64                       `json:"failed"`
+	Messages  int64                       `json:"messages"`
+}
+
+// OutcomeCategoryViewCategory defines model for OutcomeCategoryView.Category.
+type OutcomeCategoryViewCategory string
+
+// OutcomeDayView defines model for OutcomeDayView.
+type OutcomeDayView struct {
+	Day       string `json:"day"`
+	Delivered int64  `json:"delivered"`
+
+	// Ended Expired or cancelled before delivery
+	Ended  int64 `json:"ended"`
+	Failed int64 `json:"failed"`
+
+	// Pending Queued or being sent
+	Pending int64 `json:"pending"`
+
+	// Sent Handed over; the channel reports no delivery (email)
+	Sent int64 `json:"sent"`
+}
+
+// OutcomePeriodView defines model for OutcomePeriodView.
+type OutcomePeriodView struct {
+	Categories *[]OutcomeCategoryView `json:"categories"`
+	Days       *[]OutcomeDayView      `json:"days"`
+	From       string                 `json:"from"`
+
+	// Reasons The most common failure reasons, at most 10
+	Reasons *[]OutcomeReasonView `json:"reasons"`
+	To      string               `json:"to"`
+	Totals  OutcomeTotalsView    `json:"totals"`
+}
+
+// OutcomeReasonView defines model for OutcomeReasonView.
+type OutcomeReasonView struct {
+	Messages int64 `json:"messages"`
+
+	// Reason The failureReason the messages carry
+	Reason string `json:"reason"`
+}
+
+// OutcomeTotalsView defines model for OutcomeTotalsView.
+type OutcomeTotalsView struct {
+	CostMinor int64   `json:"costMinor"`
+	Currency  *string `json:"currency,omitempty"`
+	Delivered int64   `json:"delivered"`
+	Ended     int64   `json:"ended"`
+	Failed    int64   `json:"failed"`
+	Messages  int64   `json:"messages"`
+	Pending   int64   `json:"pending"`
+	Sent      int64   `json:"sent"`
+}
+
+// OutcomesResponseBody Example: {"asOf":"2026-12-13T09:40:00Z","current":{"categories":[{"category":"utility","costMinor":4210,"delivered":121,"failed":11,"messages":140}],"days":[{"day":"2026-12-12","delivered":80,"ended":1,"failed":7,"pending":0,"sent":2},{"day":"2026-12-13","delivered":41,"ended":0,"failed":4,"pending":3,"sent":2}],"from":"2026-12-12","reasons":[{"messages":8,"reason":"invalid_number"},{"messages":3,"reason":"provider_rejected"}],"to":"2026-12-13","totals":{"costMinor":4210,"currency":"GHS","delivered":121,"ended":1,"failed":11,"messages":140,"pending":3,"sent":4}},"previous":{"categories":[{"category":"utility","costMinor":2880,"delivered":90,"failed":6,"messages":96}],"days":[{"day":"2026-12-10","delivered":44,"ended":0,"failed":2,"pending":0,"sent":0},{"day":"2026-12-11","delivered":46,"ended":0,"failed":4,"pending":0,"sent":0}],"from":"2026-12-10","reasons":[{"messages":6,"reason":"invalid_number"}],"to":"2026-12-11","totals":{"costMinor":2880,"currency":"GHS","delivered":90,"ended":0,"failed":6,"messages":96,"pending":0,"sent":0}}}
+type OutcomesResponseBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/OutcomesResponseBody.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// AsOf When outcomes were last rebuilt (every 10 minutes); absent before the first rebuild
+	AsOf     *time.Time        `json:"asOf,omitempty"`
+	Current  OutcomePeriodView `json:"current"`
+	Previous OutcomePeriodView `json:"previous"`
 }
 
 // PasskeyView defines model for PasskeyView.
@@ -7254,6 +7836,25 @@ type RecipientAddressView struct {
 	Status  string    `json:"status"`
 }
 
+// RecipientListView Example: {"columns":["first_name","branch"],"expiresAt":"2026-12-14T09:00:00Z","id":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e41","region":"GH","total":2}
+type RecipientListView struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/RecipientListView.json
+	Schema *string `json:"$schema,omitempty"`
+
+	// Columns The variables the rows carry
+	Columns *[]string `json:"columns"`
+
+	// ExpiresAt Unless a broadcast takes it first, the list is deleted then
+	ExpiresAt time.Time `json:"expiresAt"`
+	Id        string    `json:"id"`
+	Region    string    `json:"region"`
+
+	// Total Rows so far, at most 10,000
+	Total int64 `json:"total"`
+}
+
 // RecipientResponseBody Example: {"channels":[{"address":"+233200000005","boundAt":"2026-09-27T09:00:00Z","channel":"sms","source":"client","status":"active"},{"address":"+233200000005","boundAt":"2026-09-27T09:00:00Z","channel":"whatsapp","source":"client","status":"active"},{"address":"-1001234567890","boundAt":"2026-09-27T09:05:00Z","channel":"telegram","source":"telegram_start","status":"active"}],"createdAt":"2026-09-20T08:00:00Z","locale":"fr-CI","ref":"cust_01J9Z8K2M4","updatedAt":"2026-09-27T09:05:00Z"}
 type RecipientResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -7265,6 +7866,20 @@ type RecipientResponseBody struct {
 	Locale    *string                 `json:"locale,omitempty"`
 	Ref       string                  `json:"ref"`
 	UpdatedAt time.Time               `json:"updatedAt"`
+}
+
+// RecipientRowBody defines model for RecipientRowBody.
+type RecipientRowBody struct {
+	Email *string `json:"email,omitempty"`
+
+	// Phone E.164, or national for the list's region
+	Phone *string `json:"phone,omitempty"`
+
+	// Ref Your id for the person; one is derived from the address when absent
+	Ref *string `json:"ref,omitempty"`
+
+	// Vars Values for {{variables}}, by name (a-z, 0-9, _), at most 50
+	Vars *map[string]string `json:"vars,omitempty"`
 }
 
 // RefundReceiptResponse defines model for RefundReceiptResponse.
@@ -7944,6 +8559,40 @@ type StartBatchJobInputBody struct {
 	Items *[]any `json:"items"`
 }
 
+// StartBroadcastBody Example: {"category":"utility","channels":["sms"],"clientRef":"sunday-reminder-12","content":{"sms":{"senderId":"KenteApp","text":"{{first_name|Hello}}, service at {{branch}} starts at 9 on Sunday."}},"schedule":{"localTime":"08:00","mode":"local","throttleMinutes":30},"source":{"list":"0192f6c1-aa2b-7c3d-8e4f-5a6b7c8d9e41"}}
+type StartBroadcastBody struct {
+	// Schema A URL to the JSON Schema for this object.
+	//
+	// Example: https://api.notify.sys.codeinsyt.com/schemas/StartBroadcastBody.json
+	Schema   *string                    `json:"$schema,omitempty"`
+	Category StartBroadcastBodyCategory `json:"category"`
+
+	// Channels As for one send
+	Channels *[]string `json:"channels"`
+
+	// ClientRef Names the broadcast: sending it again with the same body returns the same broadcast; another body is 409
+	ClientRef string  `json:"clientRef"`
+	Content   Content `json:"content"`
+
+	// ExpiresAfterSeconds Each message expires this long after it starts; omit for the default
+	ExpiresAfterSeconds *int64                 `json:"expiresAfterSeconds,omitempty"`
+	Fallback            *OutboundFallbackBody  `json:"fallback,omitempty"`
+	Metadata            *map[string]string     `json:"metadata,omitempty"`
+	OptOutLink          *bool                  `json:"optOutLink,omitempty"`
+	Schedule            *BroadcastScheduleBody `json:"schedule,omitempty"`
+
+	// Sensitive As for one send: starts now, unspread
+	Sensitive *bool `json:"sensitive,omitempty"`
+
+	// SkipMissing Skip list rows missing a variable's value instead of refusing to start
+	SkipMissing *bool               `json:"skipMissing,omitempty"`
+	Source      BroadcastSourceBody `json:"source"`
+	TrackLinks  *bool               `json:"trackLinks,omitempty"`
+}
+
+// StartBroadcastBodyCategory defines model for StartBroadcastBody.Category.
+type StartBroadcastBodyCategory string
+
 // StepUpResponseBody defines model for StepUpResponseBody.
 type StepUpResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -8492,6 +9141,18 @@ type WebhookEndpointCreate struct {
 	Url        string    `json:"url"`
 }
 
+// WebhookEndpointHealthView defines model for WebhookEndpointHealthView.
+type WebhookEndpointHealthView struct {
+	Failed          int64      `json:"failed"`
+	Failing         bool       `json:"failing"`
+	LastError       *string    `json:"lastError,omitempty"`
+	LastFailedAt    *time.Time `json:"lastFailedAt,omitempty"`
+	LastSucceededAt *time.Time `json:"lastSucceededAt,omitempty"`
+	Retrying        int64      `json:"retrying"`
+	Succeeded       int64      `json:"succeeded"`
+	Waiting         int64      `json:"waiting"`
+}
+
 // WebhookEndpointPatch defines model for WebhookEndpointPatch.
 type WebhookEndpointPatch struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -8509,13 +9170,14 @@ type WebhookEndpointView struct {
 	// Schema A URL to the JSON Schema for this object.
 	//
 	// Example: https://api.notify.sys.codeinsyt.com/schemas/WebhookEndpointView.json
-	Schema      *string   `json:"$schema,omitempty"`
-	CreatedAt   string    `json:"createdAt"`
-	Description string    `json:"description"`
-	Enabled     bool      `json:"enabled"`
-	EventTypes  *[]string `json:"eventTypes"`
-	Id          string    `json:"id"`
-	Url         string    `json:"url"`
+	Schema      *string                    `json:"$schema,omitempty"`
+	CreatedAt   string                     `json:"createdAt"`
+	Description string                     `json:"description"`
+	Enabled     bool                       `json:"enabled"`
+	EventTypes  *[]string                  `json:"eventTypes"`
+	Health      *WebhookEndpointHealthView `json:"health,omitempty"`
+	Id          string                     `json:"id"`
+	Url         string                     `json:"url"`
 }
 
 // WebhookEventView defines model for WebhookEventView.
@@ -8654,6 +9316,31 @@ type WorkspaceKeyBody struct {
 	Scopes    *[]string  `json:"scopes"`
 }
 
+// WorkspaceKeyView defines model for WorkspaceKeyView.
+type WorkspaceKeyView struct {
+	// ApiVersion The dated API version the key is pinned to: requests without a Notify-Version header run on it
+	ApiVersion string `json:"apiVersion"`
+	CreatedAt  string `json:"createdAt"`
+
+	// Env test keys act on the workspace's test mode; live keys send for real
+	Env       WorkspaceKeyViewEnv `json:"env"`
+	ExpiresAt *string             `json:"expiresAt,omitempty"`
+	Id        string              `json:"id"`
+
+	// LastUsedAt When the key last made a request, within the request log's 30-day retention; absent when it has not since
+	LastUsedAt *string `json:"lastUsedAt,omitempty"`
+	Lookup     string  `json:"lookup"`
+	Name       string  `json:"name"`
+
+	// Prefix The key's public part, e.g. nm_live_AbC123, to recognise it by
+	Prefix    string    `json:"prefix"`
+	RevokedAt *string   `json:"revokedAt,omitempty"`
+	Scopes    *[]string `json:"scopes"`
+}
+
+// WorkspaceKeyViewEnv test keys act on the workspace's test mode; live keys send for real
+type WorkspaceKeyViewEnv string
+
 // WorkspaceKeysResponseBody defines model for WorkspaceKeysResponseBody.
 type WorkspaceKeysResponseBody struct {
 	// Schema A URL to the JSON Schema for this object.
@@ -8663,8 +9350,8 @@ type WorkspaceKeysResponseBody struct {
 	Env    WorkspaceKeysResponseBodyEnv `json:"env"`
 
 	// Grantable Scopes your role may put on a key
-	Grantable *[]string     `json:"grantable"`
-	Items     *[]APIKeyView `json:"items"`
+	Grantable *[]string           `json:"grantable"`
+	Items     *[]WorkspaceKeyView `json:"items"`
 }
 
 // WorkspaceKeysResponseBodyEnv defines model for WorkspaceKeysResponseBody.Env.
@@ -8755,33 +9442,6 @@ type ResetTestCreditParams struct {
 // ResetTestCreditParamsNotifyVersion defines parameters for ResetTestCredit.
 type ResetTestCreditParamsNotifyVersion string
 
-// ListAudienceSendsParams defines parameters for ListAudienceSends.
-type ListAudienceSendsParams struct {
-	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	NotifyVersion *ListAudienceSendsParamsNotifyVersion `json:"Notify-Version,omitempty"`
-}
-
-// ListAudienceSendsParamsNotifyVersion defines parameters for ListAudienceSends.
-type ListAudienceSendsParamsNotifyVersion string
-
-// CreateAudienceSendParams defines parameters for CreateAudienceSend.
-type CreateAudienceSendParams struct {
-	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	NotifyVersion *CreateAudienceSendParamsNotifyVersion `json:"Notify-Version,omitempty"`
-}
-
-// CreateAudienceSendParamsNotifyVersion defines parameters for CreateAudienceSend.
-type CreateAudienceSendParamsNotifyVersion string
-
-// GetAudienceSendParams defines parameters for GetAudienceSend.
-type GetAudienceSendParams struct {
-	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
-	NotifyVersion *GetAudienceSendParamsNotifyVersion `json:"Notify-Version,omitempty"`
-}
-
-// GetAudienceSendParamsNotifyVersion defines parameters for GetAudienceSend.
-type GetAudienceSendParamsNotifyVersion string
-
 // ListAuditLogParams defines parameters for ListAuditLog.
 type ListAuditLogParams struct {
 	Group  *ListAuditLogParamsGroup `form:"group,omitempty" json:"group,omitempty"`
@@ -8844,6 +9504,87 @@ type GetBatchParams struct {
 
 // GetBatchParamsNotifyVersion defines parameters for GetBatch.
 type GetBatchParamsNotifyVersion string
+
+// ListBroadcastsParams defines parameters for ListBroadcasts.
+type ListBroadcastsParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *ListBroadcastsParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// ListBroadcastsParamsNotifyVersion defines parameters for ListBroadcasts.
+type ListBroadcastsParamsNotifyVersion string
+
+// StartBroadcastParams defines parameters for StartBroadcast.
+type StartBroadcastParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *StartBroadcastParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// StartBroadcastParamsNotifyVersion defines parameters for StartBroadcast.
+type StartBroadcastParamsNotifyVersion string
+
+// PreviewBroadcastParams defines parameters for PreviewBroadcast.
+type PreviewBroadcastParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *PreviewBroadcastParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// PreviewBroadcastParamsNotifyVersion defines parameters for PreviewBroadcast.
+type PreviewBroadcastParamsNotifyVersion string
+
+// PreviewBroadcastIssuesParams defines parameters for PreviewBroadcastIssues.
+type PreviewBroadcastIssuesParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *PreviewBroadcastIssuesParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// PreviewBroadcastIssuesParamsNotifyVersion defines parameters for PreviewBroadcastIssues.
+type PreviewBroadcastIssuesParamsNotifyVersion string
+
+// GetBroadcastParams defines parameters for GetBroadcast.
+type GetBroadcastParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *GetBroadcastParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// GetBroadcastParamsNotifyVersion defines parameters for GetBroadcast.
+type GetBroadcastParamsNotifyVersion string
+
+// CancelBroadcastParams defines parameters for CancelBroadcast.
+type CancelBroadcastParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *CancelBroadcastParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// CancelBroadcastParamsNotifyVersion defines parameters for CancelBroadcast.
+type CancelBroadcastParamsNotifyVersion string
+
+// ListBroadcastRecipientsParams defines parameters for ListBroadcastRecipients.
+type ListBroadcastRecipientsParams struct {
+	Status *ListBroadcastRecipientsParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// After The last row of the previous page
+	After *int64 `form:"after,omitempty" json:"after,omitempty"`
+	Limit *int64 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *ListBroadcastRecipientsParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// ListBroadcastRecipientsParamsStatus defines parameters for ListBroadcastRecipients.
+type ListBroadcastRecipientsParamsStatus string
+
+// ListBroadcastRecipientsParamsNotifyVersion defines parameters for ListBroadcastRecipients.
+type ListBroadcastRecipientsParamsNotifyVersion string
+
+// ResumeBroadcastParams defines parameters for ResumeBroadcast.
+type ResumeBroadcastParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *ResumeBroadcastParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// ResumeBroadcastParamsNotifyVersion defines parameters for ResumeBroadcast.
+type ResumeBroadcastParamsNotifyVersion string
 
 // ListChannelSettingsParams defines parameters for ListChannelSettings.
 type ListChannelSettingsParams struct {
@@ -9350,11 +10091,20 @@ type ListOutboundMessagesParams struct {
 	// Sandbox Only simulated (true) or only real (false) messages
 	Sandbox *ListOutboundMessagesParamsSandbox `form:"sandbox,omitempty" json:"sandbox,omitempty"`
 
+	// Category Only messages of this category
+	Category *ListOutboundMessagesParamsCategory `form:"category,omitempty" json:"category,omitempty"`
+
+	// Channel Only messages on this channel: the one a message ended on, or while it is on its way the first one it tries
+	Channel *ListOutboundMessagesParamsChannel `form:"channel,omitempty" json:"channel,omitempty"`
+
 	// From RFC 3339; created at or after
 	From *string `form:"from,omitempty" json:"from,omitempty"`
 
 	// To RFC 3339; created before
 	To *string `form:"to,omitempty" json:"to,omitempty"`
+
+	// Broadcast Only the messages of this broadcast
+	Broadcast *string `form:"broadcast,omitempty" json:"broadcast,omitempty"`
 
 	// After The last id of the previous page
 	After *string `form:"after,omitempty" json:"after,omitempty"`
@@ -9369,6 +10119,12 @@ type ListOutboundMessagesParamsStatus string
 
 // ListOutboundMessagesParamsSandbox defines parameters for ListOutboundMessages.
 type ListOutboundMessagesParamsSandbox string
+
+// ListOutboundMessagesParamsCategory defines parameters for ListOutboundMessages.
+type ListOutboundMessagesParamsCategory string
+
+// ListOutboundMessagesParamsChannel defines parameters for ListOutboundMessages.
+type ListOutboundMessagesParamsChannel string
 
 // ListOutboundMessagesParamsNotifyVersion defines parameters for ListOutboundMessages.
 type ListOutboundMessagesParamsNotifyVersion string
@@ -9928,6 +10684,24 @@ type PortalStepUpFinishParams struct {
 // PortalStepUpFinishParamsNotifyVersion defines parameters for PortalStepUpFinish.
 type PortalStepUpFinishParamsNotifyVersion string
 
+// CreateRecipientListParams defines parameters for CreateRecipientList.
+type CreateRecipientListParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *CreateRecipientListParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// CreateRecipientListParamsNotifyVersion defines parameters for CreateRecipientList.
+type CreateRecipientListParamsNotifyVersion string
+
+// AppendRecipientListParams defines parameters for AppendRecipientList.
+type AppendRecipientListParams struct {
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *AppendRecipientListParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// AppendRecipientListParamsNotifyVersion defines parameters for AppendRecipientList.
+type AppendRecipientListParamsNotifyVersion string
+
 // EraseRecipientParams defines parameters for EraseRecipient.
 type EraseRecipientParams struct {
 	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
@@ -10274,6 +11048,21 @@ type GetUsageParams struct {
 // GetUsageParamsNotifyVersion defines parameters for GetUsage.
 type GetUsageParamsNotifyVersion string
 
+// GetUsageOutcomesParams defines parameters for GetUsageOutcomes.
+type GetUsageOutcomesParams struct {
+	// From YYYY-MM-DD, inclusive
+	From *string `form:"from,omitempty" json:"from,omitempty"`
+
+	// To YYYY-MM-DD, inclusive
+	To *string `form:"to,omitempty" json:"to,omitempty"`
+
+	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
+	NotifyVersion *GetUsageOutcomesParamsNotifyVersion `json:"Notify-Version,omitempty"`
+}
+
+// GetUsageOutcomesParamsNotifyVersion defines parameters for GetUsageOutcomes.
+type GetUsageOutcomesParamsNotifyVersion string
+
 // GetWebhookParams defines parameters for GetWebhook.
 type GetWebhookParams struct {
 	// NotifyVersion The dated API version to run on. Without it, the version your API key was pinned to when it was issued (portal sessions: the newest). An unknown version is 400 unsupported_api_version.
@@ -10521,11 +11310,17 @@ type OnboardWhatsappParams struct {
 // OnboardWhatsappParamsNotifyVersion defines parameters for OnboardWhatsapp.
 type OnboardWhatsappParamsNotifyVersion string
 
-// CreateAudienceSendJSONRequestBody defines body for CreateAudienceSend for application/json ContentType.
-type CreateAudienceSendJSONRequestBody = AudienceSendBody
-
 // SetAutoTopUpJSONRequestBody defines body for SetAutoTopUp for application/json ContentType.
 type SetAutoTopUpJSONRequestBody = SetAutoTopUpRequest
+
+// StartBroadcastJSONRequestBody defines body for StartBroadcast for application/json ContentType.
+type StartBroadcastJSONRequestBody = StartBroadcastBody
+
+// PreviewBroadcastJSONRequestBody defines body for PreviewBroadcast for application/json ContentType.
+type PreviewBroadcastJSONRequestBody = BroadcastSpecBody
+
+// PreviewBroadcastIssuesJSONRequestBody defines body for PreviewBroadcastIssues for application/json ContentType.
+type PreviewBroadcastIssuesJSONRequestBody = BroadcastSpecBody
 
 // PutChannelSettingJSONRequestBody defines body for PutChannelSetting for application/json ContentType.
 type PutChannelSettingJSONRequestBody = ChannelSettingBody
@@ -10676,6 +11471,12 @@ type PortalStepUpCodeVerifyJSONRequestBody = PortalStepUpCodeVerifyRequest
 
 // PortalStepUpFinishJSONRequestBody defines body for PortalStepUpFinish for application/json ContentType.
 type PortalStepUpFinishJSONRequestBody = CeremonyAnswer
+
+// CreateRecipientListJSONRequestBody defines body for CreateRecipientList for application/json ContentType.
+type CreateRecipientListJSONRequestBody = CreateRecipientListBody
+
+// AppendRecipientListJSONRequestBody defines body for AppendRecipientList for application/json ContentType.
+type AppendRecipientListJSONRequestBody = AppendRecipientListBody
 
 // PutRecipientJSONRequestBody defines body for PutRecipient for application/json ContentType.
 type PutRecipientJSONRequestBody = PutRecipientInputBody
