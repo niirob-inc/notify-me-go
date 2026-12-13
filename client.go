@@ -20,7 +20,7 @@ import (
 const DefaultBaseURL = "https://api.notify.sys.codeinsyt.com"
 
 // Version is this SDK's version, sent in X-Notify-Me-Client.
-const Version = "0.3.0"
+const Version = "0.4.0"
 
 const maxResponseBytes = 8 << 20
 
@@ -154,6 +154,7 @@ type Client struct {
 	Email            *Email
 	Telegram         *Telegram
 	RequestLogs      *RequestLogs
+	Broadcasts       *Broadcasts
 }
 
 // New builds a client for one API key (nm_test_… or nm_live_…).
@@ -183,6 +184,7 @@ func New(apiKey string, opts ...Option) (*Client, error) {
 	c := &Client{key: apiKey, base: u, http: &hc, cfg: s}
 	c.Messages, c.Account, c.WebhookEndpoints = &Messages{c}, &Account{c}, &WebhookEndpoints{c}
 	c.Webhook, c.Email, c.Telegram, c.RequestLogs = &Webhook{c}, &Email{c}, &Telegram{c}, &RequestLogs{c}
+	c.Broadcasts = &Broadcasts{c}
 	return c, nil
 }
 

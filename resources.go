@@ -3,8 +3,10 @@ package notifyme
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"iter"
 	"net/http"
+	"slices"
 	"strings"
 )
 
@@ -80,6 +82,130 @@ func (m *Messages) FindByClientRef(ctx context.Context, clientRef string, opts .
 		}
 	}
 	return nil, nil
+}
+
+// ListPartRows is how many rows a recipient list takes per request;
+// UploadList splits a longer list.
+const ListPartRows = 2000
+
+// MaxListRows is the most rows a recipient list holds.
+const MaxListRows = 10000
+
+// Broadcasts sends one message to many people (/v1/broadcasts,
+// /v1/recipient-lists): upload a list (or name contacts with an audience),
+// preview, start, and follow each recipient's outcome. notify-me sends it in
+// the background, one message per recipient.
+type Broadcasts struct{ c *Client }
+
+// UploadList stores rows (at most MaxListRows) as a list a broadcast can
+// take, in parts of ListPartRows. National numbers are read for region
+// (ISO 3166 alpha-2, e.g. "GH"). A list is kept for a day unless a broadcast
+// takes it. Not retried: a repeated part would add its rows twice.
+func (b *Broadcasts) UploadList(ctx context.Context, region string, rows []RecipientRowBody, opts ...CallOption) (*RecipientListView, error) {
+	if len(rows) == 0 || len(rows) > MaxListRows {
+		return nil, &ConfigurationError{Msg: fmt.Sprintf("a recipient list takes 1 to %d rows, not %d", MaxListRows, len(rows))}
+	}
+	parts := slices.Collect(slices.Chunk(rows, ListPartRows))
+	first := parts[0]
+	var list RecipientListView
+	if err := b.c.do(ctx, http.MethodPost, "/v1/recipient-lists", nil, CreateRecipientListBody{Region: region, Rows: &first}, &list, false, opts); err != nil {
+		return nil, err
+	}
+	for _, part := range parts[1:] {
+		p, err := Path("/v1/recipient-lists/{id}/rows", list.Id)
+		if err != nil {
+			return nil, err
+		}
+		if err := b.c.do(ctx, http.MethodPost, p, nil, AppendRecipientListBody{Rows: &part}, &list, false, opts); err != nil {
+			return nil, err
+		}
+	}
+	return &list, nil
+}
+
+// Preview counts the recipients, prices each channel, and names every
+// problem that would stop the broadcast starting. It sends nothing.
+func (b *Broadcasts) Preview(ctx context.Context, spec BroadcastSpecBody, opts ...CallOption) (*BroadcastPreviewView, error) {
+	var out BroadcastPreviewView
+	return &out, b.c.do(ctx, http.MethodPost, "/v1/broadcasts/preview", nil, spec, &out, true, opts)
+}
+
+// Issues lists the rows of the spec's list that have something wrong with them.
+func (b *Broadcasts) Issues(ctx context.Context, spec BroadcastSpecBody, opts ...CallOption) (*BroadcastIssuesView, error) {
+	var out BroadcastIssuesView
+	return &out, b.c.do(ctx, http.MethodPost, "/v1/broadcasts/preview/issues", nil, spec, &out, true, opts)
+}
+
+// Create starts a broadcast. Its ClientRef is required and names it: derive
+// it from what it is about (sunday-reminder-2026-12-14), so a retry returns
+// the same broadcast instead of sending twice. Without one,
+// *ConfigurationError before any request.
+func (b *Broadcasts) Create(ctx context.Context, in StartBroadcastBody, opts ...CallOption) (*BroadcastView, error) {
+	if strings.TrimSpace(in.ClientRef) == "" {
+		return nil, &ConfigurationError{Msg: "ClientRef is required: name each broadcast after what it is about (for example sunday-reminder-2026-12-14), so a retry never sends it twice"}
+	}
+	var out BroadcastView
+	return &out, b.c.do(ctx, http.MethodPost, "/v1/broadcasts", nil, in, &out, true, opts)
+}
+
+// List reads your latest 50 broadcasts.
+func (b *Broadcasts) List(ctx context.Context, opts ...CallOption) (*BroadcastListView, error) {
+	var out BroadcastListView
+	return &out, b.c.do(ctx, http.MethodGet, "/v1/broadcasts", nil, nil, &out, false, opts)
+}
+
+// Get reads a broadcast's progress.
+func (b *Broadcasts) Get(ctx context.Context, id string, opts ...CallOption) (*BroadcastView, error) {
+	return b.change(ctx, http.MethodGet, "/v1/broadcasts/{id}", id, false, opts)
+}
+
+// Cancel stops a broadcast and cancels its messages that have not started.
+// Cancelling twice is harmless.
+func (b *Broadcasts) Cancel(ctx context.Context, id string, opts ...CallOption) (*BroadcastView, error) {
+	return b.change(ctx, http.MethodPost, "/v1/broadcasts/{id}/cancel", id, true, opts)
+}
+
+// Resume continues a stopped broadcast (out of credit, for example) where it
+// stopped. Not retried: a repeat answers 409 once the first has resumed it.
+func (b *Broadcasts) Resume(ctx context.Context, id string, opts ...CallOption) (*BroadcastView, error) {
+	return b.change(ctx, http.MethodPost, "/v1/broadcasts/{id}/resume", id, false, opts)
+}
+
+func (b *Broadcasts) change(ctx context.Context, method, template, id string, idempotent bool, opts []CallOption) (*BroadcastView, error) {
+	p, err := Path(template, id)
+	if err != nil {
+		return nil, err
+	}
+	var out BroadcastView
+	return &out, b.c.do(ctx, method, p, nil, nil, &out, idempotent, opts)
+}
+
+// Recipients reads one page of what became of each recipient; pass
+// NextAfter back as After for the next.
+func (b *Broadcasts) Recipients(ctx context.Context, id string, params *ListBroadcastRecipientsParams, opts ...CallOption) (*BroadcastRecipientsView, error) {
+	p, err := Path("/v1/broadcasts/{id}/recipients", id)
+	if err != nil {
+		return nil, err
+	}
+	var out BroadcastRecipientsView
+	return &out, b.c.do(ctx, http.MethodGet, p, params, nil, &out, false, opts)
+}
+
+// IterateRecipients yields every recipient matching params, fetching a page
+// only when the one before it is used up.
+func (b *Broadcasts) IterateRecipients(ctx context.Context, id string, params *ListBroadcastRecipientsParams, opts ...CallOption) iter.Seq2[BroadcastRecipientView, error] {
+	return paginate(func(after *int64) ([]BroadcastRecipientView, *int64, error) {
+		p := ListBroadcastRecipientsParams{}
+		if params != nil {
+			p = *params
+		}
+		p.After = after
+		page, err := b.Recipients(ctx, id, &p, opts...)
+		if err != nil {
+			return nil, nil, err
+		}
+		return deref(page.Items), page.NextAfter, nil
+	})
 }
 
 // Account reads the workspace (/v1/account, /v1/channels).
@@ -176,10 +302,10 @@ func (t *Telegram) CreateLinkToken(ctx context.Context, in TelegramLinkTokenBody
 	return &out, t.c.do(ctx, http.MethodPost, "/v1/telegram/link-tokens", nil, in, &out, false, opts)
 }
 
-// paginate walks pages lazily.
-func paginate[T any](fetch func(after *string) ([]T, *string, error)) iter.Seq2[T, error] {
+// paginate walks pages lazily; a missing or zero cursor ends it.
+func paginate[T any, C comparable](fetch func(after *C) ([]T, *C, error)) iter.Seq2[T, error] {
 	return func(yield func(T, error) bool) {
-		var after *string
+		var after *C
 		for {
 			items, next, err := fetch(after)
 			if err != nil {
@@ -192,7 +318,8 @@ func paginate[T any](fetch func(after *string) ([]T, *string, error)) iter.Seq2[
 					return
 				}
 			}
-			if next == nil || *next == "" {
+			var zero C
+			if next == nil || *next == zero {
 				return
 			}
 			after = next
