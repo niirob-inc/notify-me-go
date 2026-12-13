@@ -17,7 +17,7 @@ import (
 )
 
 // DefaultBaseURL is the hosted API.
-const DefaultBaseURL = "https://api.notify.sys.codeinsyt.com"
+const DefaultBaseURL = "https://api.sendgong.com"
 
 // Version is this SDK's version, sent in X-Notify-Me-Client.
 const Version = "0.4.0"

@@ -1,3 +1,5 @@
+> **Deprecated.** notify-me is now **Sendgong**. Use [github.com/sendgong/sendgong-go](https://github.com/sendgong/sendgong-go) (`go get github.com/sendgong/sendgong-go`) instead; this repository is archived and gets no further releases.
+
 # notify-me Go SDK
 
 `github.com/niirob-inc/notify-me-go`: SMS, WhatsApp, Telegram and email with
@@ -54,3 +56,4 @@ keeps current. After a spec change, run `go generate ./...`.
 `go test ./...` runs the unit tests, the generation check
 (`TestModelsAreCurrent`, skipped with `-short`) and the shared conformance
 suite (`../conformance`, which needs `node`).
+
